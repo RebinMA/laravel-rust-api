@@ -61,25 +61,26 @@ Everything else is the framework default: one Tokio worker thread per core, and 
 ## Results
 
 Apple M5 Pro (15 cores), 48 GB RAM, macOS 27.2, MySQL 8.4. Requests per second, median of 3 × 30 s runs with
-[oha](https://github.com/hatoo/oha). Every run got the expected status for 100% of requests.
+[oha](https://github.com/hatoo/oha). Every run got the expected status for 100% of requests, and all three modes
+ran with the same final configuration. Expect roughly ±10–15% variation between sessions on the same machine.
 
 | Endpoint | Concurrency | PHP-FPM + nginx | Octane + FrankenPHP | Laravel for Rust |
 |---|---:|---:|---:|---:|
-| `GET /api/hello` | 10 | 9,580 | 18,556 | **84,042** |
-| `GET /api/hello` | 50 | 11,566 | 24,738 | **148,460** |
-| `GET /api/hello` | 100 | 11,701 | 25,184 | **156,195** |
-| `GET /api/products?category=books` | 10 | 3,323 | 5,139 | **37,388** |
-| `GET /api/products?category=books` | 50 | 3,760 | 5,789 | **33,716** |
-| `GET /api/products?category=books` | 100 | 3,835 | 5,813 | **31,932** |
-| `POST /api/products` | 10 | 3,832 | 7,137 | **13,972** |
-| `POST /api/products` | 50 | 4,823 | 8,929 | **13,564** |
-| `POST /api/products` | 100 | 4,894 | 8,008 | **14,292** |
+| `GET /api/hello` | 10 | 9,888 | 18,572 | **84,042** |
+| `GET /api/hello` | 50 | 12,898 | 24,480 | **148,460** |
+| `GET /api/hello` | 100 | 13,357 | 25,065 | **156,195** |
+| `GET /api/products?category=books` | 10 | 3,544 | 5,104 | **37,388** |
+| `GET /api/products?category=books` | 50 | 4,423 | 5,837 | **33,716** |
+| `GET /api/products?category=books` | 100 | 4,389 | 5,820 | **31,932** |
+| `POST /api/products` | 10 | 3,962 | 7,213 | **13,972** |
+| `POST /api/products` | 50 | 5,412 | 7,918 | **13,564** |
+| `POST /api/products` | 100 | 5,324 | 8,033 | **14,292** |
 
 | | PHP-FPM + nginx | Octane + FrankenPHP | Laravel for Rust |
 |---|---:|---:|---:|
-| Peak memory | 641–804 MB | 184–270 MB | **33–86 MB** |
-| Startup | 152 ms | 438 ms | 801 ms (includes the `laravel serve` CLI) |
-| Deploy size | 268 MB | 268 MB | **58 MB** |
+| Peak memory | 640–804 MB | 185–264 MB | **33–86 MB** |
+| Startup | 161 ms | 412 ms | 801 ms (includes the `laravel serve` CLI) |
+| Deploy size | 268MB | 268MB | **58MB** |
 
 Latency, memory per run and the methodology are in `octane-fpm-rust-bench`.
 
